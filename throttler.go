@@ -45,11 +45,9 @@ func NewThrottler(rate time.Duration, bucket *Bucket) *Throttler {
 // Start Throttler
 func (t *Throttler) Start() {
 	t.exit = make(chan struct{})
-	t.wg.Add(1)
-	go func() {
-		defer t.wg.Done()
+	t.wg.Go(func() {
 		t.leak()
-	}()
+	})
 }
 
 // Stop Throttler
